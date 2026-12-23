@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Penyimpanan URL Toko Online</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: #0f172a;           /* biru gelap */
+    color: #f1f5f9;                /* putih lembut - kontras tinggi */
+    min-height: 100vh;
+    padding: 30px 15px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 26px;
+    color: #ffffff;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 25px;
+  }
+
+  /* ===== Form ===== */
+  .form-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+  }
+
+  .form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .form-row .field {
+    flex: 1 1 200px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  input {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+  }
+
+  input::placeholder { color: #94a3b8; }
+
+  input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56,189,248,0.25);
+  }
+
+  .btn {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, filter 0.2s;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-add {
+    background: #16a34a;          /* hijau */
+    color: #ffffff;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .btn-add:hover { filter: brightness(1.15); }
+
+  /* ===== Daftar Toko ===== */
+  .list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .list-header h2 {
+    font-size: 18px;
+    color: #ffffff;
+  }
+
+  .count {
+    background: #38bdf8;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 35px 10px;
+    border: 2px dashed #334155;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+
+  .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-left: 5px solid #38bdf8;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-info {
+    flex: 1 1 320px;
+    min-width: 0;
+  }
+
+  .nama-toko {
+    font-size: 17px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+
+  .detail {
+    font-size: 14px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+    word-break: break-word;
+  }
+
+  .detail strong {
+    color: #e2e8f0;
+    font-weight: 600;
+  }
+
+  .link-url {
+    color: #38bdf8;
+    text-decoration: underline;
+    font-weight: 600;
+    word-break: break-all;
+  }
+
+  .link-url:hover { color: #7dd3fc; }
+
+  .btn-delete {
+    background: #dc2626;          /* merah */
+    color: #ffffff;
+    padding: 9px 16px;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .btn-delete:hover { filter: brightness(1.15); }
+
+  @media (max-width: 520px) {
+    .card { flex-direction: column; align-items: stretch; }
+    .btn-delete { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🏪 Penyimpanan URL Toko Online</h1>
+  <p class="subtitle">Simpan nama toko, lokasi, dan tautannya di satu tempat</p>
+
+  <!-- FORM TAMBAH -->
+  <div class="form-box">
+    <div class="form-row">
+      <div class="field">
+        <label for="nama">Nama Toko</label>
+        <input type="text" id="nama" placeholder="Contoh: Toko Sinar Jaya" maxlength="80">
+      </div>
+      <div class="field">
+        <label for="lokasi">Lokasi</label>
+        <input type="text" id="lokasi" placeholder="Contoh: Jakarta Selatan" maxlength="80">
+      </div>
+    </div>
+    <div class="form-row" style="margin-top:12px;">
+      <div class="field">
+        <label for="url">URL Toko Online</label>
+        <input type="text" id="url" placeholder="Contoh: https://tokosinarjaya.com" maxlength="300">
+      </div>
+    </div>
+    <button class="btn btn-add" onclick="tambahToko()">➕ Tambah Toko</button>
+  </div>
+
+  <!-- DAFTAR -->
+  <div class="list-header">
+    <h2>Daftar Toko</h2>
+    <span class="count" id="jumlah">0</span>
+  </div>
+
+  <div id="daftar"></div>
+</div>
+
+<script>
+  const KEY = 'tokoOnlineList';
+  let data = [];
+
+  // Ambil data dari localStorage
+  function muatData() {
+    try {
+      data = JSON.parse(localStorage.getItem(KEY)) || [];
+    } catch (e) {
+      data = [];
+    }
+  }
+
+  // Simpan ke localStorage
+  function simpanData() {
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  // Format URL agar valid (tambah https:// jika belum ada)
+  function rapikanUrl(url) {
+    url = url.trim();
+    if (!/^https?:\/\//i.test(url)) {
+      url = 'https://' + url;
+    }
+    return url;
+  }
+
+  // Tambah toko baru
+  function tambahToko() {
+    const nama   = document.getElementById('nama').value.trim();
+    const lokasi = document.getElementById('lokasi').value.trim();
+    const urlRaw = document.getElementById('url').value.trim();
+
+    if (!nama || !lokasi || !urlRaw) {
+      alert('⚠️ Semua kolom wajib diisi!');
+      return;
+    }
+
+    const url = rapikanUrl(urlRaw);
+
+    data.unshift({
+      id: Date.now() + Math.random(),
+      nama,
+      lokasi,
+      url
+    });
+
+    simpanData();
+    render();
+
+    document.getElementById('nama').value = '';
+    document.getElementById('lokasi').value = '';
+    document.getElementById('url').value = '';
+    document.getElementById('nama').focus();
+  }
+
+  // Hapus toko
+  function hapusToko(id) {
+    if (!confirm('Yakin ingin menghapus toko ini?')) return;
+    data = data.filter(item => item.id !== id);
+    simpanData();
+    render();
+  }
+
+  // Escape HTML agar aman
+  function esc(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Render daftar
+  function render() {
+    const container = document.getElementById('daftar');
+    const jumlah    = document.getElementById('jumlah');
+    jumlah.textContent = data.length;
+
+    if (data.length === 0) {
+      container.innerHTML = '<div class="empty">📭 Belum ada toko tersimpan.<br>Tambahkan toko pertama Anda di atas!</div>';
+      return;
+    }
+
+    container.innerHTML = data.map(t => `
+      <div class="card">
+        <div class="card-info">
+          <div class="nama-toko">🛒 ${esc(t.nama)}</div>
+          <div class="detail"><strong>Lokasi:</strong> ${esc(t.lokasi)}</div>
+          <div class="detail">
+            <strong>URL:</strong>
+            <a class="link-url" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">${esc(t.url)}</a>
+          </div>
+        </div>
+        <button class="btn btn-delete" onclick="hapusToko(${t.id})">🗑 Hapus</button>
+      </div>
+    `).join('');
+  }
+
+  // Enter untuk menambah
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && ['nama','lokasi','url'].includes(document.activeElement.id)) {
+      tambahToko();
+    }
+  });
+
+  // Inisialisasi
+  muatData();
+  render();
+</script>
+
+</body>
+</html>
